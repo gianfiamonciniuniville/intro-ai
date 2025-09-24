@@ -18,13 +18,13 @@ idiomas_escolhidos = st.multiselect("Selecione os idiomas de destino:", list(lin
 
 #traduzir
 if st.button("Traduzir"):
-    if texto.strip() == "":
+    if input.strip() == "":
         st.warning("Digite uma frase para traduzir!")
     else:
         for nome in idiomas_escolhidos:
             codigo = linguas[nome]
-            traducao = GoogleTranslator(source='pt', target=codigo).translate(texto)
+            traducao = GoogleTranslator(source='pt', target=codigo).translate(input)
             st.subheader(f'➡ Tradução para {nome} ({codigo})')
-            st.write(f'**Original:** {texto}')
+            st.write(f'**Original:** {input}')
             st.write(f'**Traduzido:** {traducao}')
             st.write("---")
